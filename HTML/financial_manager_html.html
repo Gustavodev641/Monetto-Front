@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceFlow - Gestão Financeira Pessoal</title>
+    <link rel="stylesheet" href="financial_manager_css.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Tela de Login/Cadastro -->
+    <div id="auth-screen" class="screen active">
+        <div class="auth-container">
+            <div class="auth-header">
+                <i class="fas fa-wallet"></i>
+                <h1>FinanceFlow</h1>
+                <p>Gerencie suas finanças com inteligência</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="register">Cadastro</button>
+            </div>
+
+            <!-- Form de Login -->
+            <form id="login-form" class="auth-form active">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Senha" required>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <span>Entrar</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <!-- Form de Cadastro -->
+            <form id="register-form" class="auth-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" placeholder="Nome completo" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Senha" required>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <span>Criar Conta</span>
+                    <i class="fas fa-user-plus"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Principal -->
+    <div id="dashboard-screen" class="screen">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2>Dashboard</h2>
+            </div>
+            <div class="header-right">
+                <button class="btn-icon" id="notifications-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-wallet"></i>
+                <span>FinanceFlow</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li class="nav-item" data-page="transactions">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Transações</span>
+                </li>
+                <li class="nav-item" data-page="accounts">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Contas</span>
+                </li>
+                <li class="nav-item" data-page="categories">
+                    <i class="fas fa-tags"></i>
+                    <span>Categorias</span>
+                </li>
+                <li class="nav-item" data-page="reports">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Relatórios</span>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="btn-logout" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sair</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content">
+            <!-- Página Dashboard -->
+            <div id="page-dashboard" class="page active">
+                <div class="welcome-section">
+                    <h3>Olá, <span id="user-name">Usuário</span>! 👋</h3>
+                    <p>Aqui está um resumo das suas finanças</p>
+                </div>
+
+                <div class="summary-cards">
+                    <div class="summary-card income">
+                        <div class="card-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="card-info">
+                            <span class="card-label">Receitas</span>
+                            <span class="card-value" id="total-income">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <div class="summary-card expense">
+                        <div class="card-icon">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="card-info">
+                            <span class="card-label">Despesas</span>
+                            <span class="card-value" id="total-expense">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <div class="summary-card balance">
+                        <div class="card-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="card-info">
+                            <span class="card-label">Saldo</span>
+                            <span class="card-value" id="total-balance">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h4>Despesas por Categoria</h4>
+                            <select id="chart-period">
+                                <option>Este mês</option>
+                                <option>Últimos 3 meses</option>
+                                <option>Este ano</option>
+                            </select>
+                        </div>
+                        <canvas id="expenses-chart"></canvas>
+                    </div>
+
+                    <div class="recent-transactions">
+                        <div class="card-header">
+                            <h4>Transações Recentes</h4>
+                            <button class="btn-link" id="view-all-btn">Ver todas</button>
+                        </div>
+                        <div id="recent-transactions-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página Transações -->
+            <div id="page-transactions" class="page">
+                <div class="page-header">
+                    <h3>Transações</h3>
+                    <button class="btn-primary" id="add-transaction-btn">
+                        <i class="fas fa-plus"></i>
+                        <span>Nova Transação</span>
+                    </button>
+                </div>
+
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <select id="filter-type">
+                            <option value="">Todos os tipos</option>
+                            <option value="income">Receita</option>
+                            <option value="expense">Despesa</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select id="filter-category">
+                            <option value="">Todas as categorias</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <input type="date" id="filter-date-start">
+                        <span>até</span>
+                        <input type="date" id="filter-date-end">
+                    </div>
+                </div>
+
+                <div class="transactions-list" id="transactions-list"></div>
+            </div>
+
+            <!-- Página Contas -->
+            <div id="page-accounts" class="page">
+                <div class="page-header">
+                    <h3>Minhas Contas</h3>
+                    <button class="btn-primary" id="add-account-btn">
+                        <i class="fas fa-plus"></i>
+                        <span>Nova Conta</span>
+                    </button>
+                </div>
+
+                <div class="accounts-grid" id="accounts-grid"></div>
+            </div>
+
+            <!-- Página Categorias -->
+            <div id="page-categories" class="page">
+                <div class="page-header">
+                    <h3>Categorias</h3>
+                    <button class="btn-primary" id="add-category-btn">
+                        <i class="fas fa-plus"></i>
+                        <span>Nova Categoria</span>
+                    </button>
+                </div>
+
+                <div class="categories-grid" id="categories-grid"></div>
+            </div>
+
+            <!-- Página Relatórios -->
+            <div id="page-reports" class="page">
+                <div class="page-header">
+                    <h3>Relatórios</h3>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="chart-card">
+                        <h4>Evolução Mensal</h4>
+                        <canvas id="monthly-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Receitas vs Despesas</h4>
+                        <canvas id="comparison-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Adicionar Transação -->
+    <div class="modal" id="transaction-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nova Transação</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="transaction-form">
+                <div class="form-group">
+                    <label>Tipo</label>
+                    <div class="type-toggle">
+                        <button type="button" class="type-btn active" data-type="expense">
+                            <i class="fas fa-arrow-down"></i>
+                            Despesa
+                        </button>
+                        <button type="button" class="type-btn" data-type="income">
+                            <i class="fas fa-arrow-up"></i>
+                            Receita
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Valor</label>
+                    <div class="input-group">
+                        <span class="input-prefix">R$</span>
+                        <input type="number" step="0.01" placeholder="0,00" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <input type="text" placeholder="Ex: Compras no mercado" required>
+                </div>
+                <div class="form-group">
+                    <label>Categoria</label>
+                    <select required>
+                        <option value="">Selecione uma categoria</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Conta</label>
+                    <select required>
+                        <option value="">Selecione uma conta</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Data</label>
+                    <input type="date" required>
+                </div>
+                <button type="submit" class="btn-primary full-width">
+                    <span>Salvar Transação</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Adicionar Conta -->
+    <div class="modal" id="account-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nova Conta</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="account-form">
+                <div class="form-group">
+                    <label>Nome da Conta</label>
+                    <input type="text" placeholder="Ex: Nubank, Carteira" required>
+                </div>
+                <div class="form-group">
+                    <label>Tipo</label>
+                    <select required>
+                        <option value="checking">Conta Corrente</option>
+                        <option value="savings">Poupança</option>
+                        <option value="investment">Investimento</option>
+                        <option value="cash">Dinheiro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Saldo Inicial</label>
+                    <div class="input-group">
+                        <span class="input-prefix">R$</span>
+                        <input type="number" step="0.01" placeholder="0,00" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary full-width">
+                    <span>Criar Conta</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Adicionar Categoria -->
+    <div class="modal" id="category-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nova Categoria</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="category-form">
+                <div class="form-group">
+                    <label>Nome da Categoria</label>
+                    <input type="text" placeholder="Ex: Alimentação" required>
+                </div>
+                <div class="form-group">
+                    <label>Tipo</label>
+                    <select required>
+                        <option value="expense">Despesa</option>
+                        <option value="income">Receita</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Cor</label>
+                    <input type="color" value="#6366f1" required>
+                </div>
+                <button type="submit" class="btn-primary full-width">
+                    <span>Criar Categoria</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="financial_manager_js.js"></script>
+</body>
+</html>
